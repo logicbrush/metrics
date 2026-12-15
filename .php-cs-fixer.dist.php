@@ -18,6 +18,7 @@ return ( new Config() )
 	->setRules( [
 		'@PER-CS' => true,
 		'Logicbrush/require_phpdoc' => true,
+		'trailing_comma_in_multiline' => ['elements' => ['arrays']],
 		'spaces_inside_parentheses' => ['space' => 'single'],
 		'braces_position' => [
 			'classes_opening_brace' => 'same_line',

@@ -30,7 +30,7 @@ final class RequirePhpDocFixer extends AbstractFixer implements WhitespacesAware
 	public function getDefinition(): FixerDefinitionInterface {
 		return new FixerDefinition(
 			'Named classes and public methods must have non-empty PHPDoc.',
-			[new CodeSample( "<?php\nclass Example {\n    public function run(): void {}\n}\n" )],
+			[new CodeSample( "<?php\nclass Example {\n    public function run(): void {}\n}\n" )]
 		);
 	}
 

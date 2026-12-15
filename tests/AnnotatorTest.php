@@ -39,7 +39,7 @@ class AnnotatorTest extends TestCase {
                     return true;
                 }
             };
-EOF,
+EOF
 		);
 		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
 
@@ -48,7 +48,7 @@ EOF,
 
 		$this->assertStringContainsString(
 			'@Metrics( crap = 2, uncovered = true )',
-			file_get_contents( $this->source_file ),
+			file_get_contents( $this->source_file )
 		);
 	}
 
@@ -68,7 +68,7 @@ EOF,
                     return true;
                 }
             };
-EOF,
+EOF
 		);
 		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
 
@@ -77,7 +77,7 @@ EOF,
 
 		$this->assertStringContainsString(
 			'@Metrics( crap = 2, uncovered = true )',
-			file_get_contents( $this->source_file ),
+			file_get_contents( $this->source_file )
 		);
 	}
 
@@ -97,7 +97,7 @@ EOF,
                     return true;
                 }
             };
-EOF,
+EOF
 		);
 		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
 
@@ -106,7 +106,7 @@ EOF,
 
 		$this->assertStringContainsString(
 			'@Metrics( crap = 2, uncovered = true )',
-			file_get_contents( $this->source_file ),
+			file_get_contents( $this->source_file )
 		);
 	}
 
@@ -126,7 +126,7 @@ EOF,
                     return true;
                 }
             };
-EOF,
+EOF
 		);
 		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
 
@@ -135,7 +135,7 @@ EOF,
 
 		$this->assertStringContainsString(
 			'@Metrics( crap = 2, uncovered = true )',
-			file_get_contents( $this->source_file ),
+			file_get_contents( $this->source_file )
 		);
 	}
 
@@ -156,7 +156,7 @@ EOF,
                     return true;
                 }
             };
-EOF,
+EOF
 		);
 		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'], 'Tests' );
 
@@ -165,7 +165,7 @@ EOF,
 
 		$this->assertStringContainsString(
 			'@Metrics( crap = 2, uncovered = true )',
-			file_get_contents( $this->source_file ),
+			file_get_contents( $this->source_file )
 		);
 	}
 
@@ -183,7 +183,7 @@ EOF,
                     return true;
                 }
             };
-EOF,
+EOF
 		);
 		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'], 'Tests' );
 
@@ -192,7 +192,7 @@ EOF,
 
 		$this->assertStringNotContainsString(
 			'@Metrics( crap = 2, uncovered = true )',
-			file_get_contents( $this->source_file ),
+			file_get_contents( $this->source_file )
 		);
 	}
 

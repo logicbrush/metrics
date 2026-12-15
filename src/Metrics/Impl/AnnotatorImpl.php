@@ -146,14 +146,14 @@ class AnnotatorImpl implements Annotator {
 							},
 							$token[1],
 							-1,
-							$count,
+							$count
 						) ) && $count ) ) {
 							( $tokens[$key][1] = preg_replace(
 								'#(^\s*\*)(/\s*)$#m',
 								"$1\n$1 {$tag}\n$1$2",
 								$token[1],
 								1,
-								$count,
+								$count
 							) ) && $count;
 						}
 						return true;

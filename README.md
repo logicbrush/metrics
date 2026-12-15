@@ -7,8 +7,10 @@ metrics in front of you as you develop.
 
 ## Installation
 
+Requires the PHP SimpleXML and Tokenizer extensions.
+
 ```shell
-composer require logicbrush/metrics
+composer require --dev logicbrush/metrics
 ```
 
 ## Usage

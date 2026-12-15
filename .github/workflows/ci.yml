@@ -1,20 +1,70 @@
 name: "Continuous Integration"
 
-on: 
+on:
   push:
     branches:
       - "hotfix/**"
       - "release/**"
+      - "develop"
+      - "master"
+  pull_request:
+    branches:
+      - "hotfix/**"
+      - "release/**"
+      - "develop"
       - "master"
 
 jobs:
 
-  test:
+  latest:
+    name: "Build & Verify"
+    runs-on: 'ubuntu-latest'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          extensions: dom, mbstring, tokenizer, xml, xmlwriter
+          coverage: xdebug
+      - run: composer install --no-interaction --no-progress
+      - name: Generate Code Coverage
+        run: |
+          XDEBUG_MODE=coverage \
+          ./vendor/bin/phpunit -c phpunit.xml.dist \
+          --coverage-clover ./coverage.xml
+      - name: Annotate with Metrics
+        run: |
+          find src -name "*.php" | xargs -n 1 ./bin/metrics annotate ./coverage.xml
+      - name: Refactor with Rector
+        run: |
+          ./vendor/bin/rector process src
+      - name: Format Source Code
+        run: |
+          ./vendor/bin/php-cs-fixer fix src tests --config=.php-cs-fixer.dist.php
+      - name: Push Back Changes
+        run: |
+          git diff --exit-code src tests || ( \
+            git config user.name github-actions && \
+            git config user.email github-actions@github.com && \
+            git add src tests && \
+            git commit -m "format" && \
+            git fetch --unshallow origin ${{ github.head_ref || github.ref_name }} && \
+            git push origin HEAD:${{ github.head_ref || github.ref_name }} \
+          )
 
+  matrix:
     strategy:
       fail-fast: false
       matrix:
         include:
+          - operating-system: 'ubuntu-latest'
+            php-version: '8.6'
+          - operating-system: 'ubuntu-latest'
+            php-version: '8.5'
+          - operating-system: 'ubuntu-latest'
+            php-version: '8.4'
+          - operating-system: 'ubuntu-latest'
+            php-version: '8.3'
           - operating-system: 'ubuntu-latest'
             php-version: '8.2'
           - operating-system: 'ubuntu-latest'
@@ -26,57 +76,26 @@ jobs:
           - operating-system: 'ubuntu-latest'
             php-version: '7.2'
   
-    name: PHP ${{ matrix.php-version }}
+    name: "Matrix: PHP ${{ matrix.php-version }}"
     runs-on: ${{ matrix.operating-system }}
     steps:
-      - uses: actions/checkout@v3
-      - uses: php-actions/composer@v6
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
         with:
-          php_version: ${{ matrix.php-version }}
+          php-version: ${{ matrix.php-version }}
+          extensions: dom, mbstring, tokenizer, xml, xmlwriter
+          coverage: none
+      - run: composer install --no-interaction --no-progress
       - run: |
-          ./vendor/bin/phpunit -c phpunit.xml.dist \
-          --coverage-clover ./coverage.xml
-
-  tidy:
-
-    name: "Annotate & Tidy"
-    needs: [test]
-    runs-on: 'ubuntu-latest'
-    steps:
-      - uses: actions/checkout@v3
-      - uses: php-actions/composer@v6
-      - name: PHPUnit Tests
-        uses: php-actions/phpunit@master
-        with:
-          php_extensions: xdebug
-          bootstrap: vendor/autoload.php
-          configuration: phpunit.xml.dist
-          args: --coverage-clover ./coverage.xml
-        env:
-          XDEBUG_MODE: coverage
-      - run: |
-          find src -name "*.php" -exec ./bin/metrics annotate ./coverage.xml {} \;
-      - run: |
-          ./vendor/bin/rector process src
-      - run: |
-          find tests -name "*.php" -exec ./vendor/bin/phptidy.php replace {} \;
-          find src -name "*.php" -exec ./vendor/bin/phptidy.php replace {} \;
-      - run: |
-          git diff --exit-code src || ( \
-            git config user.name github-actions && \
-            git config user.email github-actions@github.com && \
-            git add src && \
-            git commit -m "tidy" && \
-            git push \
-          )
+          ./vendor/bin/phpunit -c phpunit.xml.dist
 
   merge:
-
     name: "Merge Changes"
-    needs: [test]
+    if: github.event_name == 'push'
+    needs: [latest,matrix]
     runs-on: 'ubuntu-latest'
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: |
           false || ( \
             git config user.name github-actions && \

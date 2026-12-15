@@ -12,11 +12,17 @@
     ],
     "require": {
         "php": "^7.2||^8.0",
+        "ext-simplexml": "*",
+        "ext-tokenizer": "*",
         "doctrine/annotations": "^1.13"
     },
     "require-dev": {
-        "phpunit/phpunit": "^8.0||^9.5",
+        "ext-dom": "*",
+        "ext-mbstring": "*",
+        "ext-xml": "*",
+        "ext-xmlwriter": "*",
         "cmrcx/phptidy": "^3.3",
+        "phpunit/phpunit": "^8.0||^9.5",
         "rector/rector": "^1.2"
     },
     "prefer-stable": true,
@@ -27,5 +33,8 @@
     },
     "bin": [
         "bin/metrics"
-    ]
+    ],
+    "config": {
+        "sort-packages": true
+    }
 }

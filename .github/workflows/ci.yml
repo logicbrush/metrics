@@ -21,10 +21,12 @@ jobs:
     runs-on: 'ubuntu-latest'
     steps:
       - uses: actions/checkout@v3
-      - uses: php-actions/composer@v6
+      - uses: shivammathur/setup-php@v2
         with:
-          php_version: 8.6
-          php_extensions: xdebug
+          php-version: '8.6'
+          extensions: dom, mbstring, tokenizer, xml, xmlwriter
+          coverage: xdebug
+      - run: composer install --no-interaction --no-progress
       - name: Generate Code Coverage
         run: |
           XDEBUG_MODE=coverage \
@@ -79,9 +81,12 @@ jobs:
     runs-on: ${{ matrix.operating-system }}
     steps:
       - uses: actions/checkout@v3
-      - uses: php-actions/composer@v6
+      - uses: shivammathur/setup-php@v2
         with:
-          php_version: ${{ matrix.php-version }}
+          php-version: ${{ matrix.php-version }}
+          extensions: dom, mbstring, tokenizer, xml, xmlwriter
+          coverage: none
+      - run: composer install --no-interaction --no-progress
       - run: |
           ./vendor/bin/phpunit -c phpunit.xml.dist
 

@@ -157,7 +157,7 @@ class AnnotatorImpl implements Annotator
 				case T_PUBLIC:
 				case T_PROTECTED:
 				case T_PRIVATE:
-				case T_STATIC;
+				case T_STATIC:
 					break;
 				default:
 					return false;
@@ -196,7 +196,7 @@ class AnnotatorImpl implements Annotator
 	 * @Metrics( crap = 7.12 )
 	 *
 	 */
-	protected function pop_token( array &$array,  &$token, int &$depth, int &$key = null ) : bool {
+	protected function pop_token( array &$array,  &$token, int &$depth, ?int &$key = null ) : bool {
 
 		while ( ( $key = key( $array ) ) !== null ) {
 

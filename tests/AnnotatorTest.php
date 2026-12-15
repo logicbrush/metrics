@@ -165,7 +165,7 @@ EOF
     }
 
 
-    protected function withCoverage( string $className, array $methods = [], string $namespace = null ) {
+    protected function withCoverage( string $className, array $methods = [], ?string $namespace = null ) {
         $lines = '';
 
         foreach ( $methods as $method ) {

@@ -20,7 +20,7 @@ jobs:
     name: "Build & Verify"
     runs-on: 'ubuntu-latest'
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.6'
@@ -38,17 +38,16 @@ jobs:
       - name: Refactor with Rector
         run: |
           ./vendor/bin/rector process src
-      - name: Tidy Source Code
+      - name: Format Source Code
         run: |
-          find tests -name "*.php" | xargs -n 1 ./vendor/bin/phptidy.php replace
-          find src -name "*.php" | xargs -n 1 ./vendor/bin/phptidy.php replace
+          ./vendor/bin/php-cs-fixer fix src tests --config=.php-cs-fixer.dist.php
       - name: Push Back Changes
         run: |
-          git diff --exit-code src || ( \
+          git diff --exit-code src tests || ( \
             git config user.name github-actions && \
             git config user.email github-actions@github.com && \
-            git add src && \
-            git commit -m "tidy" && \
+            git add src tests && \
+            git commit -m "format" && \
             git fetch --unshallow origin ${{ github.head_ref || github.ref_name }} && \
             git push origin HEAD:${{ github.head_ref || github.ref_name }} \
           )
@@ -80,7 +79,7 @@ jobs:
     name: "Matrix: PHP ${{ matrix.php-version }}"
     runs-on: ${{ matrix.operating-system }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-version }}
@@ -96,7 +95,7 @@ jobs:
     needs: [latest,matrix]
     runs-on: 'ubuntu-latest'
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: |
           false || ( \
             git config user.name github-actions && \

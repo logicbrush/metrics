@@ -26,6 +26,7 @@ return ( new Config() )
 		],
 	] )
 	->setRiskyAllowed( false )
+	->setUnsupportedPhpVersionAllowed( true )
 	->setIndent( "\t" )
 	->setCacheFile( __DIR__ . '/build/caches/.php-cs-fixer.cache' )
 	->setFinder( $finder );

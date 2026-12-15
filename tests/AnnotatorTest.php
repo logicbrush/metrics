@@ -3,21 +3,33 @@ A<?php
 use Logicbrush\Metrics\Impl\AnnotatorImpl;
 use PHPUnit\Framework\TestCase;
 
+/**
+ * Document this class.
+ */
 class AnnotatorTest extends TestCase {
-
-    private $coverage_file, $source_file;
-
-
-    public function tearDown() : void {
-        @unlink( $this->coverage_file );
-        @unlink( $this->source_file );
-        parent::tearDown();
-    }
+	private $coverage_file;
+	private $source_file;
 
 
-    public function test_annotating_a_public_method() {
+	/**
+	 * Document this public method.
+	 *
+	 * @return void
+	 */
+	public function tearDown(): void {
+		@unlink( $this->coverage_file );
+		@unlink( $this->source_file );
+		parent::tearDown();
+	}
 
-        $this->source_file = $this->withSource( <<<EOF
+
+	/**
+	 * Document this public method.
+	 */
+	public function test_annotating_a_public_method() {
+
+		$this->source_file = $this->withSource(
+			<<<EOF
             <?php
             class TestClass {
                 /**
@@ -27,22 +39,26 @@ class AnnotatorTest extends TestCase {
                     return true;
                 }
             };
-EOF
-        );
-        $this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
+EOF,
+		);
+		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
 
-        $annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
-        $annotator->run();
+		$annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
+		$annotator->run();
 
-        $this->assertStringContainsString(
-            '@Metrics( crap = 2, uncovered = true )',
-            file_get_contents( $this->source_file )
-        );
-    }
+		$this->assertStringContainsString(
+			'@Metrics( crap = 2, uncovered = true )',
+			file_get_contents( $this->source_file ),
+		);
+	}
 
-    public function test_annotating_a_protected_method() {
+	/**
+	 * Document this public method.
+	 */
+	public function test_annotating_a_protected_method() {
 
-        $this->source_file = $this->withSource( <<<EOF
+		$this->source_file = $this->withSource(
+			<<<EOF
             <?php
             class TestClass {
                 /**
@@ -52,22 +68,26 @@ EOF
                     return true;
                 }
             };
-EOF
-        );
-        $this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
+EOF,
+		);
+		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
 
-        $annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
-        $annotator->run();
+		$annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
+		$annotator->run();
 
-        $this->assertStringContainsString(
-            '@Metrics( crap = 2, uncovered = true )',
-            file_get_contents( $this->source_file )
-        );
-    }
-    
-    public function test_annotating_a_static_method() {
+		$this->assertStringContainsString(
+			'@Metrics( crap = 2, uncovered = true )',
+			file_get_contents( $this->source_file ),
+		);
+	}
 
-        $this->source_file = $this->withSource( <<<EOF
+	/**
+	 * Document this public method.
+	 */
+	public function test_annotating_a_static_method() {
+
+		$this->source_file = $this->withSource(
+			<<<EOF
             <?php
             class TestClass {
                 /**
@@ -77,22 +97,26 @@ EOF
                     return true;
                 }
             };
-EOF
-        );
-        $this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
+EOF,
+		);
+		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
 
-        $annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
-        $annotator->run();
+		$annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
+		$annotator->run();
 
-        $this->assertStringContainsString(
-            '@Metrics( crap = 2, uncovered = true )',
-            file_get_contents( $this->source_file )
-        );
-    }
-    
-    public function test_annotating_a_private_method() {
+		$this->assertStringContainsString(
+			'@Metrics( crap = 2, uncovered = true )',
+			file_get_contents( $this->source_file ),
+		);
+	}
 
-        $this->source_file = $this->withSource( <<<EOF
+	/**
+	 * Document this public method.
+	 */
+	public function test_annotating_a_private_method() {
+
+		$this->source_file = $this->withSource(
+			<<<EOF
             <?php
             class TestClass {
                 /**
@@ -102,22 +126,26 @@ EOF
                     return true;
                 }
             };
-EOF
-        );
-        $this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
+EOF,
+		);
+		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'] );
 
-        $annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
-        $annotator->run();
+		$annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
+		$annotator->run();
 
-        $this->assertStringContainsString(
-            '@Metrics( crap = 2, uncovered = true )',
-            file_get_contents( $this->source_file )
-        );
-    }
-   
-    public function test_annotating_a_method_in_a_namespaced_class() {
+		$this->assertStringContainsString(
+			'@Metrics( crap = 2, uncovered = true )',
+			file_get_contents( $this->source_file ),
+		);
+	}
 
-        $this->source_file = $this->withSource( <<<EOF
+	/**
+	 * Document this public method.
+	 */
+	public function test_annotating_a_method_in_a_namespaced_class() {
+
+		$this->source_file = $this->withSource(
+			<<<EOF
             <?php
             namespace Tests;            
             class TestClass {
@@ -128,87 +156,91 @@ EOF
                     return true;
                 }
             };
-EOF
-        );
-        $this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'], 'Tests' );
+EOF,
+		);
+		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'], 'Tests' );
 
-        $annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
-        $annotator->run();
+		$annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
+		$annotator->run();
 
-        $this->assertStringContainsString(
-            '@Metrics( crap = 2, uncovered = true )',
-            file_get_contents( $this->source_file )
-        );
-    }
+		$this->assertStringContainsString(
+			'@Metrics( crap = 2, uncovered = true )',
+			file_get_contents( $this->source_file ),
+		);
+	}
 
 
-    public function test_not_annotating_a_method_without_a_docblock() {
+	/**
+	 * Document this public method.
+	 */
+	public function test_not_annotating_a_method_without_a_docblock() {
 
-        $this->source_file = $this->withSource( <<<EOF
+		$this->source_file = $this->withSource(
+			<<<EOF
             <?php
             class TestClass {
                 public function testMethod() {
                     return true;
                 }
             };
-EOF
-        );
-        $this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'], 'Tests' );
+EOF,
+		);
+		$this->coverage_file = $this->withCoverage( 'TestClass', ['testMethod'], 'Tests' );
 
-        $annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
-        $annotator->run();
+		$annotator = new AnnotatorImpl( $this->coverage_file, $this->source_file );
+		$annotator->run();
 
-        $this->assertStringNotContainsString(
-            '@Metrics( crap = 2, uncovered = true )',
-            file_get_contents( $this->source_file )
-        );
-    }
+		$this->assertStringNotContainsString(
+			'@Metrics( crap = 2, uncovered = true )',
+			file_get_contents( $this->source_file ),
+		);
+	}
 
 
-    protected function withCoverage( string $className, array $methods = [], ?string $namespace = null ) {
-        $lines = '';
+	protected function withCoverage( string $className, array $methods = [], ?string $namespace = null ) {
+		$lines = '';
 
-        foreach ( $methods as $method ) {
-            $lines .= '<line num="" type="method" name="'.$method.'" complexity="6" crap="2" count="0"/>';
-        }
+		foreach ( $methods as $method ) {
+			$lines .= '<line num="" type="method" name="' . $method . '" complexity="6" crap="2" count="0"/>';
+		}
 
-        $xml =
-'<?xml version="1.0" encoding="UTF-8"?>
+		$xml
+= '<?xml version="1.0" encoding="UTF-8"?>
 <coverage generated="1666990245">
   <project timestamp="1666990245">
     <package name="">
       <file name="">
-        <class name="'.($namespace ? $namespace ."\\" : '').$className.'" namespace="'.($namespace ?: 'global').'">
-          <metrics complexity="5" methods="'.count($methods).'" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="'.count($methods).'" coveredelements="0"/>
+        <class name="' . ( $namespace ? $namespace . "\\" : '' ) . $className . '" namespace="' . ( $namespace ?: 'global' ) . '">
+          <metrics complexity="5" methods="' . count( $methods ) . '" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="' . count( $methods ) . '" coveredelements="0"/>
         </class>
-        '.$lines.'
-        <metrics loc="82" ncloc="55" classes="1" methods="'.count($methods).'" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="'.count($methods).'" coveredelements="0"/>
+        ' . $lines . '
+        <metrics loc="82" ncloc="55" classes="1" methods="' . count( $methods ) . '" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="' . count( $methods ) . '" coveredelements="0"/>
       </file>
     </package>
-    <metrics files="1" loc="82" ncloc="55" classes="1" methods="'.count($methods).'" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="'.count($methods).'" coveredelements="0"/>
+    <metrics files="1" loc="82" ncloc="55" classes="1" methods="' . count( $methods ) . '" coveredmethods="0" conditionals="0" coveredconditionals="0" statements="0" coveredstatements="0" elements="' . count( $methods ) . '" coveredelements="0"/>
   </project>
 </coverage>';
 
-        $file = tempnam( __DIR__, 'clover_' );
-        $handle = fopen($file, "w");
-        fwrite($handle, $xml);
-        fclose($handle);
+		$file = tempnam( __DIR__, 'clover_' );
+		$handle = fopen( $file, "w" );
+		fwrite( $handle, $xml );
+		fclose( $handle );
 
-        return $file;
+		return $file;
 
-    }
+	}
 
 
-    protected function withSource( string $content ) {       
+	protected function withSource( string $content ) {
 
-        $file = tempnam( __DIR__, 'source_' );
-        $handle = fopen($file, "w");
-        fwrite($handle, $content);
-        fclose($handle);
+		$file = tempnam( __DIR__, 'source_' );
+		$handle = fopen( $file, "w" );
+		fwrite( $handle, $content );
+		fclose( $handle );
 
-        return $file;
+		return $file;
 
-    }
-    
+	}
+
 
 }

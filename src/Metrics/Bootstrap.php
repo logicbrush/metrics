@@ -1,10 +1,10 @@
 <?php
+
 /**
  *
  * @author John Learn <https://github.com/logicbrush>
  * @package default
  */
-
 
 namespace Logicbrush\Metrics;
 
@@ -15,7 +15,6 @@ use Logicbrush\Metrics\Impl\AnnotatorImpl;
  *
  */
 class Bootstrap {
-
 	/**
 	 *
 	 * @Metrics( crap = 2, uncovered = true )

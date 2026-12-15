@@ -15,7 +15,6 @@ use Doctrine\Common\Annotations\Annotation\Required;
 
 
 class Metrics {
-
 	/** @Required
 	 * @var float
 	 */

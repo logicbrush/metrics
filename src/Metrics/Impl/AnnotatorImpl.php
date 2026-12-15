@@ -18,9 +18,9 @@ defined( 'T_NAME_QUALIFIED' ) || define( 'T_NAME_QUALIFIED', -1 );
  */
 
 
-class AnnotatorImpl implements Annotator
-{
-	private $path_to_coverage_file, $path_to_source_file;
+class AnnotatorImpl implements Annotator {
+	private $path_to_coverage_file;
+	private $path_to_source_file;
 
 	/**
 	 *
@@ -57,65 +57,65 @@ class AnnotatorImpl implements Annotator
 		while ( $this->pop_token( $tokens, $token, $depth, $key ) ) {
 			handle_token:
 			switch ( $token[0] ) {
-			case T_NAMESPACE:
-				if ( $depth == 0 ) {
-					$namespace = "";
-					while ( $this->pop_token( $tokens, $token, $depth ) ) {
-						switch ( $token[0] ) {
-						case T_STRING:
-						case T_NS_SEPARATOR:
-						case T_NAME_QUALIFIED:
-							if ( $token[1] != ';' ) {
-								$namespace .= $token[1];
+				case T_NAMESPACE:
+					if ( $depth == 0 ) {
+						$namespace = "";
+						while ( $this->pop_token( $tokens, $token, $depth ) ) {
+							switch ( $token[0] ) {
+								case T_STRING:
+								case T_NS_SEPARATOR:
+								case T_NAME_QUALIFIED:
+									if ( $token[1] != ';' ) {
+										$namespace .= $token[1];
+									}
+									break;
+								case T_WHITESPACE:
+									break;
+								default:
+									goto handle_token;
 							}
-							break;
-						case T_WHITESPACE:
-							break;
-						default:
-							goto handle_token;
 						}
 					}
-				}
-				break;
-			case T_CLASS:
-				if ( $depth == 0 ) {
-					$class = null;
-					while ( $this->pop_token( $tokens, $token, $depth ) ) {
-						switch ( $token[0] ) {
-						case T_STRING:
-							$class .= $token[1];
-							break;
-						case T_WHITESPACE:
-							break;
-						default:
-							goto handle_token;
-						}
-					}
-				}
-				break;
-			case T_FUNCTION:
-				if ( $depth == 1 ) {
-					$function = null;
-					while ( $this->pop_token( $tokens, $token, $depth ) ) {
-						switch ( $token[0] ) {
-						case T_STRING:
-							$function .= $token[1];
-							break;
-						case T_WHITESPACE:
-							break;
-						default:
-							if ( ( $metrics = $this->metrics( $path_to_coverage_file, $function, $class, $namespace ) ) instanceof SimpleXMLElement ) {
-								$this->annotate( $tokens, $key, $metrics );
+					break;
+				case T_CLASS:
+					if ( $depth == 0 ) {
+						$class = null;
+						while ( $this->pop_token( $tokens, $token, $depth ) ) {
+							switch ( $token[0] ) {
+								case T_STRING:
+									$class .= $token[1];
+									break;
+								case T_WHITESPACE:
+									break;
+								default:
+									goto handle_token;
 							}
-							goto handle_token;
 						}
 					}
-				}
-				break;
+					break;
+				case T_FUNCTION:
+					if ( $depth == 1 ) {
+						$function = null;
+						while ( $this->pop_token( $tokens, $token, $depth ) ) {
+							switch ( $token[0] ) {
+								case T_STRING:
+									$function .= $token[1];
+									break;
+								case T_WHITESPACE:
+									break;
+								default:
+									if ( ( $metrics = $this->metrics( $path_to_coverage_file, $function, $class, $namespace ) ) instanceof SimpleXMLElement ) {
+										$this->annotate( $tokens, $key, $metrics );
+									}
+									goto handle_token;
+							}
+						}
+					}
+					break;
 			}
 		}
 
-		file_put_contents( $file, array_reduce( $tokens, function( $output, $token ) {
+		file_put_contents( $file, array_reduce( $tokens, function ( $output, $token ) {
 			return $output . ( is_array( $token ) ? $token[1] : $token );
 		}, '' ) );
 
@@ -131,38 +131,40 @@ class AnnotatorImpl implements Annotator
 		while ( $key >= 1 && ( $token = $tokens[--$key] ) ) {
 			if ( is_array( $token ) ) {
 				switch ( $token[0] ) {
-				case T_DOC_COMMENT:
-					$uncovered = $metrics['count'] > 0 ? "" : ", uncovered = true";
-					$tag = "@Metrics( crap = {$metrics['crap']}{$uncovered} )";
-					$first = true;
-					if ( ! ( ( $tokens[$key][1] = preg_replace_callback(
-									'#^((\s*\*)\s*)@(?:Logicbrush\\\\)?Metrics(.*)\s*$#m',
-									function( $array ) use ( &$first, $tag ) {
-										if ( $first ) {
-											$first = false;
-											return "{$array[1]}{$tag}";
-										}
-										return "{$array[1]}";
-									},
-									$token[1],
-									-1, $count
-								) ) && $count ) ) {
-						( $tokens[$key][1] = preg_replace(
+					case T_DOC_COMMENT:
+						$uncovered = $metrics['count'] > 0 ? "" : ", uncovered = true";
+						$tag = "@Metrics( crap = {$metrics['crap']}{$uncovered} )";
+						$first = true;
+						if ( ! ( ( $tokens[$key][1] = preg_replace_callback(
+							'#^((\s*\*)\s*)@(?:Logicbrush\\\\)?Metrics(.*)\s*$#m',
+							function ( $array ) use ( &$first, $tag ) {
+								if ( $first ) {
+									$first = false;
+									return "{$array[1]}{$tag}";
+								}
+								return "{$array[1]}";
+							},
+							$token[1],
+							-1,
+							$count,
+						) ) && $count ) ) {
+							( $tokens[$key][1] = preg_replace(
 								'#(^\s*\*)(/\s*)$#m',
 								"$1\n$1 {$tag}\n$1$2",
 								$token[1],
-								1, $count
+								1,
+								$count,
 							) ) && $count;
-					}
-					return true;
-				case T_WHITESPACE:
-				case T_PUBLIC:
-				case T_PROTECTED:
-				case T_PRIVATE:
-				case T_STATIC:
-					break;
-				default:
-					return false;
+						}
+						return true;
+					case T_WHITESPACE:
+					case T_PUBLIC:
+					case T_PROTECTED:
+					case T_PRIVATE:
+					case T_STATIC:
+						break;
+					default:
+						return false;
 				}
 			}
 		}
@@ -198,7 +200,7 @@ class AnnotatorImpl implements Annotator
 	 * @Metrics( crap = 7.12 )
 	 *
 	 */
-	protected function pop_token( array &$array,  &$token, int &$depth, ?int &$key = null ) : bool {
+	protected function pop_token( array &$array, &$token, int &$depth, ?int &$key = null ): bool {
 
 		while ( ( $key = key( $array ) ) !== null ) {
 
@@ -209,17 +211,19 @@ class AnnotatorImpl implements Annotator
 
 			if ( is_array( $token ) ) {
 				switch ( $token[0] ) {
-				case T_CURLY_OPEN:
-				case T_DOLLAR_OPEN_CURLY_BRACES:
-					++$depth;
-					break;
+					case T_CURLY_OPEN:
+					case T_DOLLAR_OPEN_CURLY_BRACES:
+						++$depth;
+						break;
 				}
 				return true;
 			}
 
 			switch ( $token ) {
-			case '{': ++$depth; break;
-			case '}': --$depth; break;
+				case '{': ++$depth;
+					break;
+				case '}': --$depth;
+					break;
 			}
 
 			$token = [ -1, $token, -1];

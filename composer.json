@@ -21,7 +21,7 @@
         "ext-mbstring": "*",
         "ext-xml": "*",
         "ext-xmlwriter": "*",
-        "cmrcx/phptidy": "^3.3",
+        "friendsofphp/php-cs-fixer": "^3.0",
         "phpunit/phpunit": "^8.0||^9.5",
         "rector/rector": "^1.2"
     },

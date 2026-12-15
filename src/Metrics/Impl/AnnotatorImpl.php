@@ -35,7 +35,7 @@ class AnnotatorImpl implements Annotator {
 	/**
 	 * Updates the annotations in the given source file from the coverage file.
 	 *
-	 * @Metrics( crap = 26.12 )
+	 * @Metrics( crap = 26.10 )
 	 */
 	public function run() {
 
@@ -124,7 +124,7 @@ class AnnotatorImpl implements Annotator {
 
 	/**
 	 *
-	 * @Metrics( crap = 17.54 )
+	 * @Metrics( crap = 17.29 )
 	 *
 	 */
 	protected function annotate( array &$tokens, int $key, SimpleXMLElement $metrics ) {
@@ -197,7 +197,7 @@ class AnnotatorImpl implements Annotator {
 
 	/**
 	 *
-	 * @Metrics( crap = 7.12 )
+	 * @Metrics( crap = 7.08 )
 	 *
 	 */
 	protected function pop_token( array &$array, &$token, int &$depth, ?int &$key = null ): bool {

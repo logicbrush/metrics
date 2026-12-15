@@ -20,7 +20,7 @@ jobs:
     name: "Build & Verify"
     runs-on: 'ubuntu-latest'
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.6'
@@ -79,7 +79,7 @@ jobs:
     name: "Matrix: PHP ${{ matrix.php-version }}"
     runs-on: ${{ matrix.operating-system }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php-version }}
@@ -95,7 +95,7 @@ jobs:
     needs: [latest,matrix]
     runs-on: 'ubuntu-latest'
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: |
           false || ( \
             git config user.name github-actions && \

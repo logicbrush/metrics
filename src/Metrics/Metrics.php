@@ -16,9 +16,12 @@ use Doctrine\Common\Annotations\Annotation\Required;
 
 class Metrics {
 
-	/** @Required */
-	public float $crap;
+	/** @Required
+	 * @var float
+	 */
+	public $crap;
 
-	public bool $uncovered = false;
+	/** @var bool */
+	public $uncovered = false;
 
 }

@@ -5,7 +5,7 @@ use PHPUnit\Framework\TestCase;
 
 class AnnotatorTest extends TestCase {
 
-    private string $coverage_file, $source_file;
+    private $coverage_file, $source_file;
 
 
     public function tearDown() : void {

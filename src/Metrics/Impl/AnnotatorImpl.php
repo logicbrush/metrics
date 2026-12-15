@@ -115,7 +115,9 @@ class AnnotatorImpl implements Annotator
 			}
 		}
 
-		file_put_contents( $file, array_reduce( $tokens, fn( $output, $token ) => $output . ( is_array( $token ) ? $token[1] : $token ), '' ) );
+		file_put_contents( $file, array_reduce( $tokens, function( $output, $token ) {
+			return $output . ( is_array( $token ) ? $token[1] : $token );
+		}, '' ) );
 
 	}
 
